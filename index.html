@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>My Portfolio</h1>
+    <button id="portfolioBtn">Portfolio</button>
+    <button id="contactBtn">Contact</button>
+</div>
+
+<div id="portfolioSection" class="grid-container">
+    <div class="project-card" data-color="#FFF4A3" data-details="I got inspired to make this game after seeing Until Then for the first time.">
+        <img src="1.png" alt="Project 1">
+        <h2>Project 1</h2>
+        <p>My Until Then inspired game.</p>
+        <button class="learn-more">Learn More</button>
+    </div>
+
+    <div class="project-card" data-color="#FFC0C7" data-details="Harvest moon is my favorite childhood game. Very nostalgic.">
+        <img src="2.png" alt="Project 2">
+        <h2>Project 2</h2>
+        <p>Harvest Moon clicker game.</p>
+        <button class="learn-more">Learn More</button>
+    </div>
+
+    <div class="project-card" data-color="#D9EEE1" data-details="So scary type shi-.">
+        <img src="3.png" alt="Project 3">
+        <h2>Project 3</h2>
+        <p>Very scary game.</p>
+        <button class="learn-more">Learn More</button>
+    </div>
+</div>
+
+<div id="contactSection" class="contact-section" style="display: none;">
+    <h1>Contact Me</h1>
+    <form id="contactForm">
+        <label>Name</label>
+        <input type="text" required>
+
+        <label>Email Address</label>
+        <input type="email" required>
+
+        <label>Message</label>
+        <textarea rows="4" required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<!-- Modal -->
+<div id="projectModal" class="modal">
+    <div class="modal-content">
+        <span id="closeModal" class="close">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDetails"></p>
+    </div>
+</div>
+
+<script>
+    // Toggle sections
+    const portfolioSection = document.getElementById('portfolioSection');
+    const contactSection = document.getElementById('contactSection');
+
+    document.getElementById('portfolioBtn').addEventListener('click', () => {
+        portfolioSection.style.display = 'grid';
+        contactSection.style.display = 'none';
+    });
+
+    document.getElementById('contactBtn').addEventListener('click', () => {
+        portfolioSection.style.display = 'none';
+        contactSection.style.display = 'block';
+    });
+
+    // Contact form alert
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you for contacting me! I will get back to you soon.');
+        this.reset();
+    });
+
+    // Modal elements
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDetails = document.getElementById('modalDetails');
+    const closeModal = document.getElementById('closeModal');
+
+    // Learn More button functionality
+    document.querySelectorAll('.learn-more').forEach(button => {
+        button.addEventListener('click', function() {
+            const card = this.closest('.project-card');
+            const color = card.getAttribute('data-color');
+            const details = card.getAttribute('data-details');
+            const title = card.querySelector('h2').innerText;
+
+            // Change background color
+            document.body.style.backgroundColor = color;
+
+            // Show modal
+            modalTitle.innerText = title;
+            modalDetails.innerText = details;
+            modal.style.display = 'block';
+        });
+    });
+
+    // Close modal
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    // Close modal when clicking outside content
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
